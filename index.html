@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="light">
+    <ul class="namelist">
+      <li>Eñaga Algion</li>
+      <li>Estrosas Jayson</li>
+      <li>Balasabas Sarah Jean</li>
+      <li>Dongco Angel</li>
+      <li>Layasan Jessa Mae</li>
+    </ul>
+
+    <div class="calc-wrapper">
+      <div class="calc-container">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch">
+            <input type="checkbox" onclick="toggleTheme()" />
+            <span class="slider"></span>
+          </label>
+          <span class="switch-label"></span>
+        </div>
+
+        <input type="text" id="viewvalue" placeholder="0" readonly />
+
+        <input onclick="clearView()" type="button" value="C" class="operator" />
+        <input
+          onclick="deleteLast()"
+          type="button"
+          value="Del"
+          class="operator"
+        />
+        <input onclick="Store('/')" type="button" value="/" class="operator" />
+        <input onclick="Store('*')" type="button" value="*" class="operator" />
+
+        <input onclick="Store('7')" type="button" value="7" />
+        <input onclick="Store('8')" type="button" value="8" />
+        <input onclick="Store('9')" type="button" value="9" />
+        <input onclick="Store('-')" type="button" value="-" class="operator" />
+
+        <input onclick="Store('4')" type="button" value="4" />
+        <input onclick="Store('5')" type="button" value="5" />
+        <input onclick="Store('6')" type="button" value="6" />
+        <input onclick="Store('+')" type="button" value="+" class="operator" />
+
+        <input onclick="Store('1')" type="button" value="1" />
+        <input onclick="Store('2')" type="button" value="2" />
+        <input onclick="Store('3')" type="button" value="3" />
+        <input onclick="Store('.')" type="button" value="." />
+
+        <input onclick="Store('0')" type="button" value="0" class="zero" />
+        <input type="button" value="=" onclick="calculate()" class="equal" />
+      </div>
+    </div>
+
+    <script>
+      function Store(v) {
+        document.getElementById("viewvalue").value += v;
+      }
+      function clearView() {
+        document.getElementById("viewvalue").value = "";
+      }
+      function deleteLast() {
+        let v = document.getElementById("viewvalue");
+        v.value = v.value.slice(0, -1);
+      }
+      function calculate() {
+        let exp = document.getElementById("viewvalue").value;
+        try {
+          document.getElementById("viewvalue").value = eval(exp);
+        } catch {
+          document.getElementById("viewvalue").value = "Error";
+        }
+      }
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+        document.body.classList.toggle("dark");
+      }
+    </script>
+  </body>
+</html>
